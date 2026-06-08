@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Box Studio - Đặt Phòng & Góp Ý</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎵 Music Box Studio</h1>
+            <p>Đặt phòng hoặc gửi góp ý cho chúng tôi</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="booking">📅 Đặt Phòng</button>
+            <button class="tab-btn" data-tab="feedback">💬 Góp Ý</button>
+        </nav>
+
+        <!-- BOOKING TAB -->
+        <section id="booking" class="tab-content active">
+            <h2>Đặt Phòng</h2>
+            
+            <!-- Step 1: Select Room -->
+            <div class="step" id="step1">
+                <h3>Bước 1: Chọn Phòng</h3>
+                <div class="room-list" id="roomList"></div>
+                <button class="btn btn-primary" id="nextStep1" style="display: none;">Tiếp tục</button>
+            </div>
+
+            <!-- Step 2: Select Time -->
+            <div class="step" id="step2" style="display: none;">
+                <h3>Bước 2: Chọn Thời Gian</h3>
+                <label>Ngày:</label>
+                <input type="date" id="bookingDate" min="">
+                
+                <label>Giờ:</label>
+                <input type="time" id="bookingTime">
+                
+                <label>Thời Lượng (giờ):</label>
+                <select id="bookingDuration">
+                    <option value="1">1 giờ</option>
+                    <option value="2">2 giờ</option>
+                    <option value="3">3 giờ</option>
+                    <option value="4">4 giờ</option>
+                </select>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" id="backStep1">Quay Lại</button>
+                    <button class="btn btn-primary" id="nextStep2">Tiếp tục</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Enter Info -->
+            <div class="step" id="step3" style="display: none;">
+                <h3>Bước 3: Thông Tin Của Bạn</h3>
+                
+                <label>Tên:</label>
+                <input type="text" id="bookingName" placeholder="Nhập tên của bạn">
+                
+                <label>Email:</label>
+                <input type="email" id="bookingEmail" placeholder="your@email.com">
+                
+                <label>Điện Thoại:</label>
+                <input type="tel" id="bookingPhone" placeholder="0123456789">
+                
+                <label>Ghi Chú (Tùy Chọn):</label>
+                <textarea id="bookingNotes" placeholder="Yêu cầu đặc biệt..."></textarea>
+
+                <div class="button-group">
+                    <button class="btn btn-secondary" id="backStep2">Quay Lại</button>
+                    <button class="btn btn-success" id="submitBooking">Xác Nhận Đặt Phòng ✓</button>
+                </div>
+            </div>
+
+            <!-- Booking List -->
+            <div id="bookingList" class="list-container" style="display: none;">
+                <h3>📋 Các Đặt Phòng Của Bạn (<span id="bookingCount">0</span>)</h3>
+                <div id="bookingHistory"></div>
+            </div>
+        </section>
+
+        <!-- FEEDBACK TAB -->
+        <section id="feedback" class="tab-content" style="display: none;">
+            <h2>Gửi Góp Ý & Đánh Giá</h2>
+            
+            <label>Loại Góp Ý:</label>
+            <select id="feedbackCategory">
+                <option value="service">Dịch Vụ</option>
+                <option value="facility">Cơ Sở Vật Chất</option>
+                <option value="staff">Nhân Viên</option>
+                <option value="cleanliness">Vệ Sinh</option>
+                <option value="pricing">Giá Cả</option>
+                <option value="other">Khác</option>
+            </select>
+
+            <label>Đánh Giá: <span id="ratingDisplay">5</span> ⭐</label>
+            <input type="range" id="feedbackRating" min="1" max="5" value="5">
+
+            <label>Bình Luận:</label>
+            <textarea id="feedbackComment" placeholder="Chia sẻ ý kiến của bạn..."></textarea>
+
+            <button class="btn btn-primary" id="submitFeedback">Gửi Góp Ý</button>
+
+            <!-- Feedback List -->
+            <div id="feedbackList" class="list-container" style="display: none;">
+                <h3>💬 Góp Ý Gần Đây (<span id="feedbackCount">0</span>)</h3>
+                <div id="feedbackHistory"></div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
